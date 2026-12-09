@@ -54,6 +54,13 @@ docker compose exec -T postgres psql --single-transaction --set=ON_ERROR_STOP=1 
   --username=time_deposit --dbname=time_deposits < java/src/main/resources/db/seed/demo.sql
 ```
 
+With the `dev` profile, the application also adds 5 random time deposits at startup and 5 more
+every minute. The profile is off by default, so nothing is generated elsewhere.
+
+```sh
+./mvnw -f java/pom.xml spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
 Run `docker compose down` to stop the service and keep the named data volume.
 
 See [the implementation plan](docs/PLAN.md) for API and persistence progress.

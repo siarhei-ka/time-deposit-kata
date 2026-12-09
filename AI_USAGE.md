@@ -26,8 +26,10 @@ a separate reviewer for completed changes.
 - **Security updates for vulnerable dependencies:** raised Tomcat, Hibernate, the PostgreSQL JDBC driver,
   Commons Codec and Mockito to versions with the reported CVEs fixed, ahead of Spring Boot, and replaced the
   unmaintained `android-json` test dependency with `org.json`.
+- **Random seeding for the dev profile:** added `MockSeedingService`, which inserts 5 random time deposits
+  at startup and every minute, only when the `dev` profile is active.
 
-Token counts come from the Claude Code session log, as of 2026-12-09 11:10 UTC.
+Token counts come from the Claude Code session log, as of 2026-12-09 11:25 UTC.
 
 | Scope | Requests | Input tokens | Cached input tokens (included in input) | Output tokens | Total tokens |
 |-------|---------:|-------------:|----------------------------------------:|--------------:|-------------:|
@@ -41,8 +43,9 @@ Token counts come from the Claude Code session log, as of 2026-12-09 11:10 UTC.
 | REST API and Swagger (plan step 7) | 8 | 2,099,394 | 1,874,024 | 14,132 | 2,113,526 |
 | Domain model refactoring (plan step 8) | 12 | 3,463,596 | 3,429,241 | 18,162 | 3,481,758 |
 | Shared PostgreSQL test container | 7 | 2,210,314 | 2,199,116 | 6,175 | 2,216,489 |
-| Security updates for vulnerable dependencies | 10 | 3,530,658 | 3,511,627 | 8,469 | 3,539,127 |
-| **Claude Opus 5.5 total** | **96** | **20,400,684** | **19,940,488** | **111,513** | **20,512,197** |
+| Security updates for vulnerable dependencies | 11 | 3,891,249 | 3,870,981 | 9,013 | 3,900,262 |
+| Random seeding for the dev profile | 15 | 2,397,764 | 2,291,856 | 12,085 | 2,409,849 |
+| **Claude Opus 5.5 total** | **112** | **23,159,039** | **22,591,698** | **124,142** | **23,283,181** |
 
 Cached input is mostly the same conversation context, read again on each model request.
 

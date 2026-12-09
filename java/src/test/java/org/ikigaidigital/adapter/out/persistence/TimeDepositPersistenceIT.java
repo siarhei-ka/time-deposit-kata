@@ -7,10 +7,12 @@ import org.ikigaidigital.application.WithdrawalDetails;
 import org.ikigaidigital.application.port.in.GetTimeDepositsUseCase;
 import org.ikigaidigital.application.port.in.UpdateBalancesUseCase;
 import org.ikigaidigital.application.port.out.UpdateTimeDepositsPort;
+import org.ikigaidigital.seeding.MockSeedingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -41,6 +43,9 @@ class TimeDepositPersistenceIT extends PostgresIntegrationTest {
 
     @Autowired
     private JdbcTemplate jdbc;
+
+    @Autowired
+    private ApplicationContext context;
 
     @Autowired
     private DataSource dataSource;
@@ -126,6 +131,11 @@ class TimeDepositPersistenceIT extends PostgresIntegrationTest {
         })).hasMessageContaining("update failed");
 
         assertThat(storedBalance(1)).isEqualByComparingTo("17.89");
+    }
+
+    @Test
+    void doesNotSeedRandomDepositsOutsideTheDevProfile() {
+        assertThat(context.getBeansOfType(MockSeedingService.class)).isEmpty();
     }
 
     private BigDecimal storedBalance(int id) {
