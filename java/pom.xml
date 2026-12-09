@@ -17,6 +17,13 @@
 
     <properties>
         <java.version>25</java.version>
+        <!-- Security fixes newer than the versions Spring Boot 4.2.0 manages. Remove once Boot manages them. -->
+        <commons-codec.version>1.23.0</commons-codec.version>
+        <hibernate.version>7.4.18.Final</hibernate.version>
+        <!-- Mockito 5.25.0 no longer depends on the vulnerable Objenesis 3.3. -->
+        <mockito.version>5.25.0</mockito.version>
+        <postgresql.version>42.7.15</postgresql.version>
+        <tomcat.version>11.0.30</tomcat.version>
     </properties>
 
     <dependencies>
@@ -50,6 +57,19 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <!-- Unmaintained and vulnerable org.json repackage pulled in by JSONAssert. -->
+                <exclusion>
+                    <groupId>com.vaadin.external.google</groupId>
+                    <artifactId>android-json</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20260814</version>
             <scope>test</scope>
         </dependency>
         <dependency>

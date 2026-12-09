@@ -23,10 +23,13 @@ a separate reviewer for completed changes.
   calculator into the domain package, and compared the results with the original calculator again.
 - **Shared PostgreSQL test container:** moved the integration tests to one PostgreSQL container that uses
   the image from `compose.yaml`.
+- **Security updates for vulnerable dependencies:** raised Tomcat, Hibernate, the PostgreSQL JDBC driver,
+  Commons Codec and Mockito to versions with the reported CVEs fixed, ahead of Spring Boot, and replaced the
+  unmaintained `android-json` test dependency with `org.json`.
 - **Random seeding for the dev profile:** added `MockSeedingService`, which inserts 5 random time deposits
   at startup and every minute, only when the `dev` profile is active.
 
-Token counts come from the Claude Code session log, as of 2026-12-09 11:20 UTC.
+Token counts come from the Claude Code session log, as of 2026-12-09 11:25 UTC.
 
 | Scope | Requests | Input tokens | Cached input tokens (included in input) | Output tokens | Total tokens |
 |-------|---------:|-------------:|----------------------------------------:|--------------:|-------------:|
@@ -41,8 +44,8 @@ Token counts come from the Claude Code session log, as of 2026-12-09 11:20 UTC.
 | Domain model refactoring (plan step 8) | 12 | 3,463,596 | 3,429,241 | 18,162 | 3,481,758 |
 | Shared PostgreSQL test container | 7 | 2,210,314 | 2,199,116 | 6,175 | 2,216,489 |
 | Security updates for vulnerable dependencies | 11 | 3,891,249 | 3,870,981 | 9,013 | 3,900,262 |
-| Random seeding for the dev profile | 9 | 1,609,415 | 1,508,852 | 8,970 | 1,618,385 |
-| **Claude Opus 5.5 total** | **106** | **22,370,690** | **21,808,694** | **121,027** | **22,491,717** |
+| Random seeding for the dev profile | 15 | 2,397,764 | 2,291,856 | 12,085 | 2,409,849 |
+| **Claude Opus 5.5 total** | **112** | **23,159,039** | **22,591,698** | **124,142** | **23,283,181** |
 
 Cached input is mostly the same conversation context, read again on each model request.
 
