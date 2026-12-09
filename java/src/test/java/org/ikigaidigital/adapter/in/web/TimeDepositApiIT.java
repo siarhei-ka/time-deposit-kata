@@ -111,6 +111,7 @@ class TimeDepositApiIT extends PostgresIntegrationTest {
         paths.forEach((path, methods) -> methods.keySet().forEach(method -> operations.add(method + " " + path)));
 
         assertThat(operations).containsExactlyInAnyOrder("get /time-deposits", "post /time-deposits/balance-updates");
+        assertThat(JsonPath.<String>read(response.body(), "$.info.title")).isEqualTo("Time Deposit API");
     }
 
     @Test
