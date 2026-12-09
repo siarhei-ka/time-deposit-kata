@@ -63,12 +63,51 @@ every minute. The profile is off by default, so nothing is generated elsewhere.
 
 Run `docker compose down` to stop the service and keep the named data volume.
 
-See [the implementation plan](docs/PLAN.md) for API and persistence progress.
+## Call the endpoints through Swagger
+
+With the application running, open <http://localhost:8080/swagger-ui/index.html>. The OpenAPI
+contract is at <http://localhost:8080/v3/api-docs>. Load the demo data first, or use the `dev`
+profile, so there is something to see.
+
+1. Expand **GET /time-deposits**, select **Try it out**, then **Execute**. The response lists every
+   deposit with `id`, `planType`, `balance`, `openedDate`, `lastInterestAppliedDate` and
+   `withdrawals`.
+2. Expand **POST /time-deposits/balance-updates** and select **Try it out**. Enter an `asOfDate` such
+   as `2024-03-01`, or leave it empty to use today in UTC, then select **Execute**. A successful
+   update returns `204 No Content`.
+3. Run **GET /time-deposits** again to see the new balances. Each update adds another month of
+   interest, also when the same date is sent again.
+
+The same calls from the command line:
+
+```sh
+curl http://localhost:8080/time-deposits
+curl -X POST 'http://localhost:8080/time-deposits/balance-updates?asOfDate=2024-03-01'
+curl -X POST http://localhost:8080/time-deposits/balance-updates
+```
+
+## Solution overview
+
+The application follows a hexagonal layout under `java/src/main/java/org/ikigaidigital`:
+
+| Package | Contents |
+|---------|----------|
+| `domain` | `TimeDeposit`, `TimeDepositCalculator` and one `InterestPolicy` per plan type, free of framework code |
+| `application` | The two use cases and the ports they use |
+| `adapter/in/web` | The REST controller, response models and OpenAPI description |
+| `adapter/out/persistence` | JPA entities and the repository that implements the outbound ports |
+| `config` | Wiring of the domain and application classes |
+| `seeding` | The random data generator for the `dev` profile |
+
+A new plan type is a new `InterestPolicy` implementation; the calculator and the API stay
+unchanged. ArchUnit tests keep the domain and application free of adapter and framework
+dependencies. [The implementation plan](docs/PLAN.md) records how the solution was built.
 
 ## Existing behaviour (what the code does)
 
-`TimeDepositCalculator.updateBalance` takes the list of time deposits and an as-of date, and
-updates each deposit's balance in place.
+`TimeDepositCalculator.updateBalance` takes the list of time deposits and an as-of date. The
+starter updated each deposit's balance in place; the solution keeps the same arithmetic but returns
+new, immutable deposits in the same order.
 
 All rates are **annual**. The plan rules are:
 

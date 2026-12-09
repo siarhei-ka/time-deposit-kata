@@ -63,6 +63,6 @@ Every step leaves the build green. Keep commits atomic.
 - [x] **8. Architecture test.** Use ArchUnit to check that the domain and the use cases do not depend on
   adapters, Spring MVC or JPA. Move `TimeDeposit` and the calculator into the domain package and make
   `TimeDeposit` a record.
-- [ ] **9. Documentation and final check.** Describe in the README how to run the application and call the
+- [x] **9. Documentation and final check.** Describe in the README how to run the application and call the
   endpoints through Swagger. Complete `ASSUMPTIONS.md` and `AI_USAGE.md`. Run the `code-reviewer` agent
   and `/submission-check`.

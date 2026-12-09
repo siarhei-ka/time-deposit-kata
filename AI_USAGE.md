@@ -3,7 +3,16 @@
 ## Claude Code
 
 Claude Opus 5.5 (`claude-opus-5-5`) worked as a single agent in Claude Code. The configuration also defines
-a separate reviewer for completed changes.
+a separate reviewer for completed changes. The setup in the repository:
+
+- `CLAUDE.md` gives the build commands and the working agreements: frozen calculator results, exactly two
+  endpoints, atomic commits made by the developer, and where assumptions and AI usage are recorded.
+- `.claude/rules/` adds path-scoped rules for the calculator and for tests, such as literal expected values.
+- `.claude/agents/code-reviewer.md` is a read-only reviewer subagent. It checks the calculation against the
+  original starter, the hexagonal boundaries, partial or lost balance updates, and test coverage.
+- `.claude/skills/submission-check/` is a slash command that audits the repository against every requirement
+  in the brief before submission.
+- `.claude/settings.json` allows the Maven test command and asks before every commit and push.
 
 - **Analysis, project setup and plan:** analysed the starter, probed the calculator's edge cases, added the
   Claude Code files and wrote the implementation plan.
@@ -28,8 +37,12 @@ a separate reviewer for completed changes.
   unmaintained `android-json` test dependency with `org.json`.
 - **Random seeding for the dev profile:** added `MockSeedingService`, which inserts 5 random time deposits
   at startup and every minute, only when the `dev` profile is active.
+- **Documentation and final check (plan step 9):** described running the application and calling the
+  endpoints through Swagger, completed the assumptions, ran the reviewer subagent and the submission check,
+  and added the calculator tests the reviewer found missing: half-cent rounding and `basic` and `premium`
+  deposits older than a year.
 
-Token counts come from the Claude Code session log, as of 2026-12-09 11:25 UTC.
+Token counts come from the Claude Code session log, as of 2026-12-09 11:37 UTC.
 
 | Scope | Requests | Input tokens | Cached input tokens (included in input) | Output tokens | Total tokens |
 |-------|---------:|-------------:|----------------------------------------:|--------------:|-------------:|
@@ -44,10 +57,12 @@ Token counts come from the Claude Code session log, as of 2026-12-09 11:25 UTC.
 | Domain model refactoring (plan step 8) | 12 | 3,463,596 | 3,429,241 | 18,162 | 3,481,758 |
 | Shared PostgreSQL test container | 7 | 2,210,314 | 2,199,116 | 6,175 | 2,216,489 |
 | Security updates for vulnerable dependencies | 11 | 3,891,249 | 3,870,981 | 9,013 | 3,900,262 |
-| Random seeding for the dev profile | 15 | 2,397,764 | 2,291,856 | 12,085 | 2,409,849 |
-| **Claude Opus 5.5 total** | **112** | **23,159,039** | **22,591,698** | **124,142** | **23,283,181** |
+| Random seeding for the dev profile | 22 | 3,357,889 | 3,248,926 | 13,641 | 3,371,530 |
+| Documentation and final check (plan step 9) | 19 | 2,987,810 | 2,956,752 | 14,180 | 3,001,990 |
+| **Claude Opus 5.5 total** | **138** | **27,106,974** | **26,505,520** | **139,878** | **27,246,852** |
 
 Cached input is mostly the same conversation context, read again on each model request.
+The reviewer subagent's step 9 review used about 101,000 tokens of its own, which the table does not include.
 
 ## Codex review
 
