@@ -21,8 +21,10 @@ a separate reviewer for completed changes.
   and end-to-end tests on PostgreSQL.
 - **Domain model refactoring (plan step 8):** made `TimeDeposit` an immutable record, moved it and the
   calculator into the domain package, and compared the results with the original calculator again.
+- **Shared PostgreSQL test container:** moved the integration tests to one PostgreSQL container that uses
+  the image from `compose.yaml`.
 
-Token counts come from the Claude Code session log, as of 2026-12-09 09:47 UTC.
+Token counts come from the Claude Code session log, as of 2026-12-09 10:30 UTC.
 
 | Scope | Requests | Input tokens | Cached input tokens (included in input) | Output tokens | Total tokens |
 |-------|---------:|-------------:|----------------------------------------:|--------------:|-------------:|
@@ -34,8 +36,9 @@ Token counts come from the Claude Code session log, as of 2026-12-09 09:47 UTC.
 | CI workflow | 5 | 909,036 | 903,576 | 3,506 | 912,542 |
 | Use cases (plan step 6) | 12 | 2,622,985 | 2,583,688 | 20,133 | 2,643,118 |
 | REST API and Swagger (plan step 7) | 8 | 2,099,394 | 1,874,024 | 14,132 | 2,113,526 |
-| Domain model refactoring (plan step 8) | 10 | 2,851,827 | 2,820,541 | 16,848 | 2,868,675 |
-| **Claude Opus 5.5 total** | **77** | **14,047,943** | **13,621,045** | **95,555** | **14,143,498** |
+| Domain model refactoring (plan step 8) | 12 | 3,463,596 | 3,429,241 | 18,162 | 3,481,758 |
+| Shared PostgreSQL test container | 5 | 1,570,911 | 1,561,157 | 5,209 | 1,576,120 |
+| **Claude Opus 5.5 total** | **84** | **16,230,623** | **15,790,902** | **102,078** | **16,332,701** |
 
 Cached input is mostly the same conversation context, read again on each model request.
 

@@ -1,6 +1,7 @@
 package org.ikigaidigital.adapter.out.persistence;
 
 import org.ikigaidigital.domain.TimeDepositCalculator;
+import org.ikigaidigital.PostgresIntegrationTest;
 import org.ikigaidigital.application.TimeDepositDetails;
 import org.ikigaidigital.application.WithdrawalDetails;
 import org.ikigaidigital.application.port.in.GetTimeDepositsUseCase;
@@ -14,11 +15,6 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import javax.sql.DataSource;
 import java.math.BigDecimal;
@@ -33,18 +29,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
-@Testcontainers
-class TimeDepositPersistenceIT {
-    @Container
-    static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18");
-
-    @DynamicPropertySource
-    static void databaseProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", postgres::getJdbcUrl);
-        registry.add("spring.datasource.username", postgres::getUsername);
-        registry.add("spring.datasource.password", postgres::getPassword);
-    }
-
+class TimeDepositPersistenceIT extends PostgresIntegrationTest {
     @Autowired
     private GetTimeDepositsUseCase getTimeDeposits;
 
