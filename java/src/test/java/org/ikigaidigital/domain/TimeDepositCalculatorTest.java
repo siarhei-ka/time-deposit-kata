@@ -116,6 +116,32 @@ class TimeDepositCalculatorTest {
     }
 
     @Test
+    void roundsInterestHalfWayBetweenCentsUp() {
+        var basic = new TimeDeposit(1, "basic", 150.00, AS_OF_DATE.minusDays(31));
+        var student = new TimeDeposit(2, "student", 50.00, AS_OF_DATE.minusDays(31));
+        var premium = new TimeDeposit(3, "premium", 30.00, AS_OF_DATE.minusDays(46));
+
+        var updated = calculator.updateBalance(List.of(basic, student, premium), AS_OF_DATE);
+
+        assertThat(updated).containsExactly(
+            new TimeDeposit(1, "basic", 150.13, AS_OF_DATE.minusDays(31), AS_OF_DATE),
+            new TimeDeposit(2, "student", 50.13, AS_OF_DATE.minusDays(31), AS_OF_DATE),
+            new TimeDeposit(3, "premium", 30.13, AS_OF_DATE.minusDays(46), AS_OF_DATE));
+    }
+
+    @Test
+    void basicAndPremiumKeepEarningAfterAYear() {
+        var basic = new TimeDeposit(1, "basic", 1200.00, AS_OF_DATE.minusDays(366));
+        var premium = new TimeDeposit(2, "premium", 1200.00, AS_OF_DATE.minusDays(366));
+
+        var updated = calculator.updateBalance(List.of(basic, premium), AS_OF_DATE);
+
+        assertThat(updated).containsExactly(
+            new TimeDeposit(1, "basic", 1201.00, AS_OF_DATE.minusDays(366), AS_OF_DATE),
+            new TimeDeposit(2, "premium", 1205.00, AS_OF_DATE.minusDays(366), AS_OF_DATE));
+    }
+
+    @Test
     void leavesTheGivenDepositsUnchanged() {
         var deposit = new TimeDeposit(1, "basic", 1200.00, AS_OF_DATE.minusDays(31));
         var deposits = List.of(deposit);

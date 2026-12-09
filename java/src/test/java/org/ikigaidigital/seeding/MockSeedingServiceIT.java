@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 
@@ -24,6 +25,9 @@ class MockSeedingServiceIT extends PostgresIntegrationTest {
     @Autowired
     private JdbcTemplate jdbc;
 
+    @Autowired
+    private Clock clock;
+
     @Test
     void addsFiveValidDepositsWithNewIdsPerBatch() {
         int maxIdBefore = jdbc.queryForObject("SELECT coalesce(max(id), 0) FROM \"timeDeposits\"", Integer.class);
@@ -35,7 +39,7 @@ class MockSeedingServiceIT extends PostgresIntegrationTest {
             SELECT id, "planType", "openedDate", "lastInterestAppliedDate", balance
             FROM "timeDeposits" WHERE id > ? ORDER BY id
             """, maxIdBefore);
-        var today = LocalDate.now(ZoneOffset.UTC);
+        var today = LocalDate.ofInstant(clock.instant(), ZoneOffset.UTC);
 
         assertThat(rows).extracting(row -> row.get("id"))
             .containsExactly(maxIdBefore + 1, maxIdBefore + 2, maxIdBefore + 3, maxIdBefore + 4, maxIdBefore + 5,
@@ -43,7 +47,7 @@ class MockSeedingServiceIT extends PostgresIntegrationTest {
         assertThat(rows).allSatisfy(row -> {
             assertThat(row.get("planType")).isIn("basic", "student", "premium");
             assertThat(((java.sql.Date) row.get("openedDate")).toLocalDate())
-                .isBetween(today.minusDays(401), today);
+                .isBetween(today.minusDays(400), today);
             assertThat(row.get("lastInterestAppliedDate")).isNull();
             assertThat((BigDecimal) row.get("balance"))
                 .isBetween(new BigDecimal("100.00"), new BigDecimal("100000.00"))

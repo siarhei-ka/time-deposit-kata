@@ -18,3 +18,16 @@
   Expose the balance to two decimal places with `HALF_UP` on retrieval and use the persisted value
   for accruals. See [PostgreSQL numeric types](https://www.postgresql.org/docs/current/datatype-numeric.html)
   and [Java's double-to-decimal representation](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html#toString(double)).
+- **Endpoint shape.** The brief names the two operations but not their paths or methods. Retrieval
+  is `GET /time-deposits`. The update is `POST /time-deposits/balance-updates` with an optional
+  `asOfDate` query parameter, and it returns `204 No Content`. A repeated update changes the
+  balances again, so the operation is not idempotent and `PUT` or `PATCH` would mislead. Clients
+  read the new balances with the retrieval endpoint.
+- **Concurrent updates.** The brief does not say what happens when two updates overlap. Each
+  update locks the deposit rows for its transaction, so overlapping updates run one after the
+  other and each adds its month of interest. A failed update stores nothing. This keeps every
+  request's effect and never applies a month to only some deposits.
+- **Seeding.** The brief asks for seed data without an endpoint and does not say how. Flyway
+  creates the schema only. Demo deposits come from `db/seed/demo.sql`, run by hand with `psql`,
+  and the `dev` profile adds random deposits on a schedule. Neither runs by default, so a
+  production database receives no sample data.
